@@ -4,7 +4,7 @@ what's worth looking up for tonight?
 
 pick your city and eyesup will tell you what you can see in the sky: satellites passing over, planets that are up, and which ones are worth going outside for.
 
-**live:** [eyesup.aidanlelliott.dev](https://eyesup.aidanlelliott.dev)
+**live:** [demo site](https://eyesup.aidanlelliott.dev)
 
 ## built with
 
