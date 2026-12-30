@@ -69,7 +69,7 @@ export function LocationPicker() {
       itemToStringValue={(c: City) => c.slug}
       onValueChange={(c: City | null) => c && pushRouterWithC(c)}
     >
-      <div className="relative w-full max-w-sm">
+      <div className="relative w-full max-w-68 sm:max-w-sm">
       <Combobox.Input
         aria-label="Your city"
         onFocus={() => loadCities()}
@@ -91,9 +91,9 @@ export function LocationPicker() {
             </Combobox.Empty>
             <Combobox.List>
               {(c: City) => (
-                <Combobox.Item key={c.slug} value={c} className="flex justify-between px-3 py-2 data-highlighted:bg-2">
+                <Combobox.Item key={c.slug} value={c} className="flex justify-between gap-4 px-3 py-2 data-highlighted:bg-2">
                   <span>{c.name}</span>
-                  <span className="text-3 in-data-highlighted:text-4">{c.country}</span>
+                  <span className="text-right text-3 in-data-highlighted:text-4">{c.country}</span>
                 </Combobox.Item>
               )}
             </Combobox.List>

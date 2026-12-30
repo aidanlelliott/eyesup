@@ -13,7 +13,7 @@
   --color-4: #E0E1DD;
 
   /* header styling */
-  --text-verdict: clamp(2.25rem, 5.5vw, 4.5rem);
+  --text-verdict: clamp(3rem, 5.5vw, 4.5rem);
   --text-verdict--line-height: 1.05;
   --text-verdict--letter-spacing: 0.2em;
 
@@ -35,11 +35,11 @@
   }
 
   /* location box styling */
-  --text-search: clamp(0.75rem, 1.75vw, 2rem);
+  --text-search: clamp(1.125rem, 1.75vw, 2rem);
   --text-search--color: --color-4;
 
     /* paragraph text styling */
-  --text-paragraph: clamp(0.75rem, 1.75vw, 2rem);
+  --text-paragraph: clamp(1rem, 1.75vw, 2rem);
   --text-paragraph--color: --color-4;
 
 }

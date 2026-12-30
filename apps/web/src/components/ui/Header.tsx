@@ -11,7 +11,7 @@ export function Header({ animate = false, linkHome = false, fadeOut = false }: {
   );
 
   return (
-    <h1 className={`mt-[6dvh] mb-10 pl-[0.3em] text-verdict font-display font-light flex justify-center select-none ${fadeOut ? "animate-fade-out motion-reduce:animate-none motion-reduce:invisible" : ""} ${animate ? "transition-opacity duration-1000 motion-reduce:transition-none" : ""} ${waiting ? "opacity-0" : ""}`}>
+    <h1 className={`mt-[6dvh] portrait:mt-[12dvh] mb-10 pl-[0.3em] text-verdict font-display font-light flex justify-center select-none ${fadeOut ? "animate-fade-out motion-reduce:animate-none motion-reduce:invisible" : ""} ${animate ? "transition-opacity duration-1000 motion-reduce:transition-none" : ""} ${waiting ? "opacity-0" : ""}`}>
       {linkHome ? <Link href="/">{logo}</Link> : logo}
     </h1>
   );

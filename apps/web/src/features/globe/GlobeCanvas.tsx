@@ -5,13 +5,13 @@ import { createCityTiles } from "./cityTiles";
 import type { GlobeView } from "./Globe";
 
 const TRANSITION_MS = 2400;
-const HEADER_HEIGHT = 180;
+const headerHeight = (width: number, height: number) => (height > width ? height * 0.36 : 180);
 const HOME_ALTITUDE = 2.5;
 const CITY_ALTITUDE = 0.4;
 
 type Pose = { size: number; centerY: number; altitude: number; lat: number; lng: number };
 
-function targetPose(focus: GlobeView["focus"], from: Pose, width: number, height: number): Pose {
+function targetPose(focus: GlobeView["focus"], from: Pose, width: number, height: number, fov: number): Pose {
   if (focus) {
     const turn = ((((focus.lon - from.lng + 180) % 360) + 360) % 360) - 180;
     return {
@@ -21,6 +21,12 @@ function targetPose(focus: GlobeView["focus"], from: Pose, width: number, height
       lat: focus.lat,
       lng: from.lng + turn,
     };
+  }
+  if (height > width) {
+    // portrait: wider than the screen, with its top edge halfway down
+    const size = Math.min(width * 2.6, 1760);
+    const pose = { size, centerY: 0, altitude: HOME_ALTITUDE, lat: 0, lng: from.lng };
+    return { ...pose, centerY: Math.min(height, height / 2 - topEdge(pose, fov)) };
   }
   return {
     size: Math.max(320, Math.min(width * 1.5, (height - 352) * 3, 1760)),
@@ -116,7 +122,8 @@ export default function GlobeCanvas({ focus, onHeaderCovered }: GlobeView & { on
       const width = el!.clientWidth;
       const height = el!.clientHeight;
       const progress = duration ? Math.min(1, Math.max(0, (performance.now() - start) / duration)) : 1;
-      const next = mixPose(from, targetPose(focus, from, width, height), easeInOut(progress));
+      const camera = instance!.camera();
+      const next = mixPose(from, targetPose(focus, from, width, height, camera.fov), easeInOut(progress));
       pose.current = next;
 
       if (!arrived) {
@@ -132,8 +139,7 @@ export default function GlobeCanvas({ focus, onHeaderCovered }: GlobeView & { on
       tiles.current?.fade(focus !== null && arrived, now - last);
       last = now;
 
-      const camera = instance!.camera();
-      if (!focus && !cleared && (progress === 1 || topEdge(next, camera.fov) > HEADER_HEIGHT)) {
+      if (!focus && !cleared && (progress === 1 || topEdge(next, camera.fov) > headerHeight(width, height))) {
         cleared = true;
         onHeaderCovered(false);
       }
