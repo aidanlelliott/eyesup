@@ -5,6 +5,8 @@ import { createCityTiles } from "./cityTiles";
 import type { GlobeView } from "./Globe";
 
 const TRANSITION_MS = 2400;
+const SMOOTH_FRAME_MS = 40;
+const MAX_WAIT_MS = 500;
 const headerHeight = (width: number, height: number) => (height > width ? height * 0.36 : 180);
 const HOME_ALTITUDE = 2.5;
 const CITY_ALTITUDE = 0.4;
@@ -117,11 +119,25 @@ export default function GlobeCanvas({ focus, onHeaderCovered }: GlobeView & { on
     if (focus) onHeaderCovered(true);
     let frame = 0;
     let last = start;
+    let elapsed = 0;
+    let smoothFrames = 0;
+    let flying = false;
 
     function update() {
       const width = el!.clientWidth;
       const height = el!.clientHeight;
-      const progress = duration ? Math.min(1, Math.max(0, (performance.now() - start) / duration)) : 1;
+      const now = performance.now();
+      const delta = now - last;
+      last = now;
+      if (flying) {
+        // after a freeze, carry on from here instead of jumping ahead
+        elapsed += Math.min(delta, SMOOTH_FRAME_MS);
+      } else {
+        // the new page is still rendering, so wait for it to settle before taking off
+        smoothFrames = delta > 0 && delta < SMOOTH_FRAME_MS ? smoothFrames + 1 : 0;
+        flying = smoothFrames >= 3 || now - start > MAX_WAIT_MS;
+      }
+      const progress = duration ? Math.min(1, elapsed / duration) : 1;
       const camera = instance!.camera();
       const next = mixPose(from, targetPose(focus, from, width, height, camera.fov), easeInOut(progress));
       pose.current = next;
@@ -135,9 +151,7 @@ export default function GlobeCanvas({ focus, onHeaderCovered }: GlobeView & { on
           controls.autoRotate = !focus && !reduceMotion;
         }
       }
-      const now = performance.now();
-      tiles.current?.fade(focus !== null && arrived, now - last);
-      last = now;
+      tiles.current?.fade(focus !== null && arrived, delta);
 
       if (!focus && !cleared && (progress === 1 || topEdge(next, camera.fov) > headerHeight(width, height))) {
         cleared = true;
