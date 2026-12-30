@@ -1,0 +1,11 @@
+name: eyesup
+services:
+  web:
+    build:
+      context: ../apps/web
+      dockerfile: ../../deploy/Dockerfile
+    image: eyesup-web
+    restart: unless-stopped
+    ports:
+      # localhost only, Apache handles the public side
+      - "127.0.0.1:3100:3000"
