@@ -4,11 +4,13 @@ what's worth looking up for tonight?
 
 pick your city and eyesup will tell you what you can see in the sky: satellites passing over, planets that are up, and which ones are worth going outside for.
 
+**live:** [eyesup.aidanlelliott.dev](https://eyesup.aidanlelliott.dev)
+
 ## built with
 
 - **web:** Next.js, React, TypeScript, Tailwind
 - **server:** Rust, axum
-- **orbital math:** custom Rust create using sgp4 for satellite orbits
+- **orbital math:** custom Rust crate using sgp4 for satellite orbits
 
 ## layout
 
