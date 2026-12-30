@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* define standard theme and vars */
+@theme {
+
+  /* colors */
+  --color-bg: #030d18;
+  --color-0: #0D1B2A;
+  --color-1: #1B263B;
+  --color-2: #415A77;
+  --color-2-2: #4b6c92;
+  --color-3: #778DA9;
+  --color-4: #E0E1DD;
+
+  /* header styling */
+  --text-verdict: clamp(2.25rem, 5.5vw, 4.5rem);
+  --text-verdict--line-height: 1.05;
+  --text-verdict--letter-spacing: 0.2em;
+
+   /* header animation */
+  --animate-rise: rise 1500ms ease-in-out 200ms both;
+
+  @keyframes rise {
+    0% { transform: translateY(35%); opacity: 0; }
+    50% { transform: translateY(-15%); opacity: 1; }
+    100%   { transform: translateY(0); opacity: 1; }
+  }
+
+  /* header fade out, while the globe zooms in */
+  --animate-fade-out: fade-out 1200ms ease-in-out both;
+
+  @keyframes fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; visibility: hidden; }
+  }
+
+  /* location box styling */
+  --text-search: clamp(0.75rem, 1.75vw, 2rem);
+  --text-search--color: --color-4;
+
+    /* paragraph text styling */
+  --text-paragraph: clamp(0.75rem, 1.75vw, 2rem);
+  --text-paragraph--color: --color-4;
+
+}
+
+/* glass background for the city label and return button */
+@utility glass {
+  @apply rounded-2xl bg-bg/80 shadow-lg shadow-bg backdrop-blur-sm;
+}
+
+/* inline font definition */
+@theme inline {
+
+  --font-display: var(--font-jura);
+  --font-sans: var(--font-figtree);
+  --font-mono: var(--font-geist-mono);
+
+}
+
+/* remove default webkit styling */
+input[type="search"]::-webkit-search-cancel-button {
+
+  -webkit-appearance: none;
+  appearance: none;
+
+}

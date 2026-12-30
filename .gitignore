@@ -1,0 +1,10 @@
+/target
+node_modules/
+.next/
+.env
+/data/
+.env.*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
